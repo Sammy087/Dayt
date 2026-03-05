@@ -81,14 +81,6 @@ class _DaytHomeState extends State<DaytHome> {
   bool _randomBusy = false;
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _maybeShowWelcome();
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
     final isCompact = _isCompact(context);
     final pages = [
@@ -211,31 +203,6 @@ class _DaytHomeState extends State<DaytHome> {
     }
   }
 
-  Future<void> _maybeShowWelcome() async {
-    if (!kIsWeb) return;
-    const storageKey = 'daytWelcomeShown';
-    final storage = html.window.localStorage;
-    if (storage[storageKey] == 'true') return;
-    storage[storageKey] = 'true';
-    if (!mounted) return;
-    await showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Welcome'),
-        content: const Text(
-          'hi Reagan, I made this for you so you can choose effortlessly :) '
-          "If you cant decide, the dice at the top will choose for you :) "
-          'hope you like it!',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Got it'),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 class MapPage extends StatefulWidget {
